@@ -5,6 +5,7 @@ successful_logins = 0
 failed_users = {}
 failed_ip= {}
 suspicious_ips = []
+suspicious_users=[]
 threshold =3
 
 for line in log_file:
@@ -30,6 +31,9 @@ for ip in failed_ip:
     if failed_ip[ip] >= threshold:
         suspicious_ips.append(ip)
 
+for user in failed_users:
+    if failed_users[user] >= threshold:
+        suspicious_users.append(user)
 
     elif "LOGIN SUCCESS" in line:
         successful_logins = successful_logins + 1
@@ -38,8 +42,10 @@ print(failed_users)
 print(failed_ip)
 
 for ip in suspicious_ips:
-    print("🚨 Suspicious IP detected: " + ip)
+    print("🚨 Suspicious IP detected: " + ip +" - " +  str(failed_ip[ip])+ " failed attempts")
 
+for user in suspicious_users:
+    print("🚨 Suspicious user detected: " + user +" - " + str(failed_users[user])+ " failed attempts")
 
 
 print("number of failed logins " + str(failed_logins))
